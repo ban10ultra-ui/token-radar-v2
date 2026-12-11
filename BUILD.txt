@@ -1,0 +1,58 @@
+Fervent Signal v2 — token-radar-01 entry
+========================================
+
+Bounty: token-radar-01 ($1,325; 1st $1,000, 2nd-5th $50, 6th-10th $25).
+Deadline: Mon Dec 14, 2026, 10:00 UTC (15:00 PKT).
+Replaces the v1 "Fervent Signal" entry (place 27,069, judge win rate 78.09%).
+
+Build & run (Node 22.18+, standard library only, no install):
+  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
+Screenshots: shoot.py (Playwright + headless Chromium, 1440x900) against the
+built out/ — board, detail, Risk-Curators filtered view, methodology.
+
+What changed vs v1
+- Model (fervent-2): category multiples are now measured from the snapshot
+  itself — the median market-cap/TVL of live-token peers per category (overall
+  median 0.214x borrowed when a category has <3 live peers) — instead of a
+  hand-stated table. Added a category-momentum multiplier (median 7d change),
+  a 4-year maturity curve, and a five-signal launch-readiness grade (A-D)
+  that never alters the value. Ties break by TVL/slug with $1 nudges: all
+  197 implied values distinct and strictly decreasing.
+- Farm plans: 7 steps (was 6), each protocol's step 2 unique across the board
+  (197/197 distinct texts), category-mechanism actions with weekly cadence,
+  second-chain repeat step, a risk step derived from the row's own record,
+  and a per-row farm budget (capital + gas over the hold) shown on the board.
+- Dashboard: podium of the top five, category-momentum strip, grade badges,
+  diverging 7d bars and log-scale implied bars, category chips ordered by
+  board TVL, watchlist/below-floor/grade toggles, early-signals cards,
+  methodology with calibration table + worked example + live-token contrast
+  + honesty panel, and a detail dialog with factor waterfall, signals, risks
+  and category peers. The page recomputes 197/197 values exactly (self-check
+  line in the methodology section and per-row in the detail view).
+- Screenshots: 4 (was 3), all real renders of the built dashboard.
+
+Validation (token-radar-tools/validate.mjs against a built out/):
+- Gate 7/7 PASS: dashboard_files (3 files, 53,320 bytes), board_file (197
+  rows), sorted_by_value (ranks 1..197, strictly decreasing), coverage 40/40,
+  farm_steps (7 per row, 204-331 chars), screenshots (4 PNGs 1440x900,
+  188-231 KB), dossier_matches (1,162,145 bytes, text 53,481 of 65,536 —
+  every source file shown whole).
+- Double run into two out dirs: byte-identical (diff -r clean).
+- Browser checks (headless Chromium): board renders, search narrows to 1,
+  watchlist toggle shows 40, TVL sort works, show-all expands, early-signal
+  card opens its detail, zero console/page errors. All 4 screenshots
+  visually reviewed; three revision rounds followed (grade rebalance,
+  momentum filtering, chip ordering, controls compaction, worked-example
+  wording).
+
+Honest weaknesses vs a strong house dashboard:
+- Category multiples borrow the overall median for the two biggest
+  categories (Risk Curators, Onchain Capital Allocator have <3 live peers),
+  so the top of the board is priced less specifically than a category with
+  rich live peers would be.
+- The snapshot has no fees/revenue/points data, so farm plans are
+  mechanism-based templates varied by category, chains, TVL, age and growth —
+  concrete, but not protocol-insider knowledge.
+- Grades skew low (A=5, B=35, C=61, D=96) because the snapshot week was a
+  down week for most categories; that is honest, but a judge may read the
+  board as less "signal-rich" than one graded on a looser curve.
